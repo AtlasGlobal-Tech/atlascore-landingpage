@@ -1,7 +1,9 @@
-# Status · 2026-12-14
+# Status — 2026-12-14
 
-Implemented: Portuguese responsive presentation, architecture/status/principles, actual documentation links, static build and loopback preview. No fabricated metrics, partners, certification or SLA.
+Implemented: AtlasCore institutional BRAIN presentation for the owner-confirmed AtlasCore.Digital domain; charcoal/emerald identity; original local SVG mark; cursor-reactive ASCII data globe; pausable module marquee; local policy examples; responsive navigation and FAQs. Six routes, custom 404, canonical/Open Graph metadata, sitemap, robots and static Vercel output. No forms, tracking, operational API connections or private material.
 
-Validation: content/anchor test and static build passed locally and in [GitHub CI](https://github.com/AtlasGlobal-Tech/atlascore-landingpage/actions/runs/49242294045). Browser/mobile/accessibility acceptance remains pending: execution computer became unavailable before visual inspection.
+Corporate identity follows the supplied brief. Claims separate the implemented foundation, sandbox and planned capabilities. No production financial service is offered. Company registry details and a private institutional/privacy contact are not invented; this presentation is not a complete KYB dossier.
 
-No domain or deployment changes performed.
+Validation: [CI on implementation commit 972010e](https://github.com/AtlasGlobal-Tech/atlascore-landingpage/actions/runs/49361558156) passed npm test and npm run build. Four tests cover every page's metadata, heading/reference integrity, capability disclosures, self-contained assets and no-tracking boundary, plus actual extensionless HTTP routes, MIME, security headers, HEAD, 404 and 405 responses. Main browser script and preview server syntax checks also passed.
+
+Desktop/mobile visual acceptance remains pending: loopback browser preview timed out and the selected execution environment subsequently disconnected. No DNS, hosting project or public deployment was changed. The code is preserved in the institutional website PR; Vercel build command is npm run build, output dist.
