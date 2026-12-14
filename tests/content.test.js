@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';
+test('navigation targets exist and sandbox limitations remain visible',async()=>{const html=await readFile(new URL('../index.html',import.meta.url),'utf8');for(const [,id]of html.matchAll(/href="#([a-z][a-z0-9-]+)"/g))assert.ok(html.includes(`id="${id}"`),`missing anchor ${id}`);assert.ok(html.includes('sandbox'));assert.ok(html.includes('Não há pagamentos reais'));assert.ok(!html.includes('href="javascript:'));});

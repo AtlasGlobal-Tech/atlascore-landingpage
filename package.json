@@ -1,0 +1,14 @@
+{
+  "name": "@atlasglobal-tech/atlascore-landingpage",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "build": "node scripts/build.js",
+    "dev": "node scripts/serve.js"
+  }
+}

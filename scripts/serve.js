@@ -1,0 +1,3 @@
+import {createServer} from 'node:http';import {readFile} from 'node:fs/promises';import {resolve,extname} from 'node:path';
+const root=resolve('.'),mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8'};
+createServer(async(req,res)=>{try{const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);const file=resolve(root,'.'+(pathname==='/'?'/index.html':pathname));if(!file.startsWith(root+'\\')&&!file.startsWith(root+'/')){res.writeHead(403).end();return;}res.setHeader('Content-Type',mime[extname(file)]??'text/plain');res.end(await readFile(file));}catch{res.writeHead(404).end('Not found');}}).listen(5174,'127.0.0.1',()=>console.log('http://localhost:5174'));
