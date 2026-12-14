@@ -1,7 +1,7 @@
-# Status · 2026-12-14
+# Status — 2026-12-14
 
-Implemented: Portuguese responsive presentation, architecture/status/principles, actual documentation links, static build and loopback preview. No fabricated metrics, partners, certification or SLA.
+Implemented: AtlasCore institutional BRAIN presentation for AtlasCore.Digital; charcoal/emerald identity; original local SVG mark; reactive ASCII data globe; pausable module marquee; local policy examples; responsive navigation and FAQs. Six routes, 404, canonical metadata, sitemap, robots and static Vercel output. No forms, trackers, operational API connections or private material.
 
-Validation: content/anchor test and static build passed locally and in [GitHub CI](https://github.com/AtlasGlobal-Tech/atlascore-landingpage/actions/runs/49242294045). Browser/mobile/accessibility acceptance remains pending: execution computer became unavailable before visual inspection.
+Corporate identity follows the supplied brief. Product claims separate the implemented foundation, sandbox and planned capabilities. No production financial service is offered.
 
-No domain or deployment changes performed.
+Validation: the first local static build and three content checks passed before the selected Windows environment disconnected. The reconstructed repository revision adds HTTP delivery checks and must be verified by its own CI. Browser inspection was blocked by loopback connection timeout and then environment disconnection; desktop/mobile visual acceptance remains pending. No DNS or deployment changes performed.

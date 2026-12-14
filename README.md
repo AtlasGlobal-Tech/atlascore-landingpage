@@ -1,11 +1,21 @@
-# AtlasCore Landing Page
+# AtlasCore — Institutional website
 
-Responsive first-party static presentation for the AtlasCore technical foundation. Links to organization architecture and realignment docs; visibly sandbox, without fabricated financial-service claims.
+Brand: **AtlasCore**. Domain: **AtlasCore.Digital** (`https://atlascore.digital`). English institutional presentation based on the supplied BRAIN corporate brief.
 
-```powershell
+Charcoal/emerald identity, original geometric mark, cursor-reactive ASCII Canvas globe, module marquee, keyboard-accessible local policy examples, FAQ and mobile navigation. Self-contained static site; no dependencies, remote fonts, trackers, wallet connection, operational API access or forms.
+
+## Develop and verify
+
+```sh
 npm test
 npm run build
 npm run dev
 ```
 
-No dependencies. Node 24. Preview http://localhost:5174. Output dist. Vercel configuration supplied, no deployment. See [docs](docs/README.md) and [STATUS.md](STATUS.md).
+Node 24+. `npm test` builds all pages and verifies local routes, references, metadata, capability scope and real HTTP delivery. `npm run dev` serves `dist` on loopback port 5174. `index.html` contains the homepage and shared shell; `src/pages.js` contains subpage content. The build emits six pages, custom 404, local assets, robots and sitemap. `SITE_ORIGIN` optionally overrides the HTTPS canonical origin.
+
+Routes: `/`, `/architecture`, `/security`, `/company`, `/privacy`, `/terms`.
+
+Vercel: build `npm run build`, output `dist`, no backend secrets or database. DNS and hosting deployment are separate actions.
+
+BRAIN capabilities refer to the implemented development foundation; the payment lifecycle remains sandbox. Chain connectors and real agent execution are planned. Corporate identity follows the supplied brief; registration details, addresses, accreditations and contact channels are not invented. See [content](docs/CONTENT.md), [deployment](docs/DEPLOYMENT.md) and [status](STATUS.md).
