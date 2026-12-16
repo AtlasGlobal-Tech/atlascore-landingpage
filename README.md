@@ -12,10 +12,10 @@ npm run build
 npm run dev
 ```
 
-Node 24+. `npm test` builds all pages and verifies local routes, references, metadata, capability scope and real HTTP delivery. `npm run dev` serves `dist` on loopback port 5174. `index.html` contains the homepage and shared shell; `src/pages.js` contains subpage content. The build emits six pages, custom 404, local assets, robots and sitemap. `SITE_ORIGIN` optionally overrides the HTTPS canonical origin.
+Node 24+. `npm test` builds all pages and verifies local routes, references, metadata, capability scope and real HTTP delivery. `npm run dev` serves `dist` on loopback port 5174. `index.html` contains the homepage and shared shell; `src/pages.js` contains subpage content. The build emits eight pages, custom 404, local assets, robots and sitemap. `SITE_ORIGIN` optionally overrides the HTTPS canonical origin.
 
-Routes: `/`, `/architecture`, `/security`, `/company`, `/privacy`, `/terms`.
+Routes: `/`, `/architecture`, `/security`, `/company`, `/ecosystem`, `/partners`, `/privacy`, `/terms`.
 
 Vercel: build `npm run build`, output `dist`, no backend secrets or database. DNS and hosting deployment are separate actions.
 
-BRAIN capabilities refer to the implemented development foundation; the payment lifecycle remains sandbox. Chain connectors and real agent execution are planned. Corporate identity follows the supplied brief; registration details, addresses, accreditations and contact channels are not invented. See [content](docs/CONTENT.md), [deployment](docs/DEPLOYMENT.md) and [status](STATUS.md).
+BRAIN capabilities refer to the implemented development foundation; the payment lifecycle remains sandbox. Chain connectors and real agent execution are planned. Corporate identity and contact channels require verified current records; public pages disclose only the technology project and engineering organization. See [content](docs/CONTENT.md), [deployment](docs/DEPLOYMENT.md) and [status](STATUS.md).

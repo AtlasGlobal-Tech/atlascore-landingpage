@@ -13,7 +13,7 @@ export const pages={
       {
         "id": "pipeline",
         "title": "From event to operational context.",
-        "html": "<p>The BRAIN ingestion service records normalized events with a source identifier, tags and processing status. It scopes the supplied deduplication key to the authenticated tenant. Repeated input is acknowledged without overwriting the first observation.</p><p>Memory nodes use a stable tenant, type and key identity. Identical updates preserve their timestamp. Verified, inferred and pending-review information remain distinguishable.</p><div class=\"callout\">An ingested event is an observation. It does not confirm settlement, change a payment state or authorize an agent action.</div>"
+        "html": "<p>Normalized events are scoped to the authenticated tenant. Identical replays are acknowledged; conflicting content under the same key is rejected. Memory nodes have stable tenant/type/key identities. Verification requires a scoped curator and evidence reference; attribution is not independent verification.</p><div class=\"callout\">An observation is not a settlement confirmation, payment state change or permission to execute.</div>"
       },
       {
         "id": "policies",
@@ -41,7 +41,7 @@ export const pages={
       {
         "id": "identity",
         "title": "Identity before operational access.",
-        "html": "<p>BRAIN routes require both an internal service credential and an authenticated, active tenant credential. The server derives tenant identity from authentication. A mismatched tenant in the path or request is rejected.</p><p>Checkout capabilities authorize one limited session view. They cannot grant access to BRAIN data or other tenants.</p>"
+        "html": "<p>BRAIN uses an internal ingress credential and a dedicated tenant-scoped service identity, separate from payment merchant credentials. Each operation checks explicit scopes and active identity. Tenant mismatches are rejected.</p><p>Checkout capabilities authorize one limited session view, not other tenants or BRAIN.</p>"
       },
       {
         "id": "integrity",
@@ -67,14 +67,14 @@ export const pages={
   },
   "company": {
     "title": "Company",
-    "description": "Atlas Global Tech Ltd: corporate profile, software infrastructure scope and institutional governance for AtlasCore.",
+    "description": "AtlasCore corporate scope, engineering organization and institutional governance.",
     "heading": "Independent thinking.<br><span>Accountable engineering.</span>",
-    "lead": "AtlasCore is the institutional software infrastructure project presented by Atlas Global Tech Ltd.",
+    "lead": "AtlasCore is an institutional engineering project focused on the infrastructure of the digital economy.",
     "sections": [
       {
         "id": "profile",
         "title": "Corporate profile.",
-        "html": "<dl class=\"facts\"><div><dt>LEGAL ENTITY</dt><dd>Atlas Global Tech Ltd</dd></div><div><dt>JURISDICTION</dt><dd>United Kingdom · England & Wales</dd></div><div><dt>TECHNOLOGY FOCUS</dt><dd>Data orchestration & private AI infrastructure</dd></div><div><dt>ENGINEERING ORGANIZATION</dt><dd><a href=\"https://github.com/AtlasGlobal-Tech\">AtlasGlobal-Tech</a></dd></div></dl>"
+        "html": "<p>AtlasCore is the technology project presented under the AtlasGlobal-Tech engineering organization. Corporate registration, beneficial ownership, contracting entity, tax residence and permitted activities must be verified using current official records and supplied privately during institutional diligence.</p><dl class=\"facts\"><div><dt>TECHNOLOGY FOCUS</dt><dd>AI-native orchestration and digital asset infrastructure</dd></div><div><dt>ENGINEERING ORGANIZATION</dt><dd><a href=\"https://github.com/AtlasGlobal-Tech\">AtlasGlobal-Tech</a></dd></div></dl>"
       },
       {
         "id": "purpose",
@@ -84,7 +84,7 @@ export const pages={
       {
         "id": "scope",
         "title": "Software infrastructure. A defined scope.",
-        "html": "<p>AtlasCore is presented as a B2B software engineering and infrastructure project. This website does not offer banking, payment institution services, investment products, financial intermediation or custody of client funds.</p><p>The current payment engine is sandbox-only. The telemetry design is watch-only. Private-key signing, transaction broadcast, live financial execution and production custody are not part of this institutional offering.</p>"
+        "html": "<p>The current public offering is an institutional presentation of software and engineering. Payment processing, conversion, custody and investment services are not offered through this website. Any future financial flow must identify the actual operator, contractual counterparties, responsibilities and applicable permissions.</p><p>The current payment engine is sandbox-only. Wallet signing and live provider execution are not implemented. The planned self-custody wallet model keeps client signing keys outside the server.</p>"
       },
       {
         "id": "governance",
@@ -151,6 +151,67 @@ export const pages={
         "id": "links",
         "title": "Resources and enquiries.",
         "html": "<p>External resources have their own terms and may change. Technical and corporate descriptions on this page are not a substitute for independent diligence or a directly agreed commercial contract.</p><p>Visit <a href=\"/company\">Company & governance</a> for institutional identity and <a href=\"/privacy\">Privacy notice</a> for the website data boundary.</p>"
+      }
+    ]
+  },
+  "ecosystem": {
+    "title": "Ecosystem",
+    "description": "Technology core, wallet infrastructure, ramp services and independent client applications.",
+    "heading": "One technology core.<br><span>Distinct responsibilities.</span>",
+    "lead": "Build reusable infrastructure without merging client businesses or conflating software with financial service delivery.",
+    "sections": [
+      {
+        "id": "core",
+        "title": "Technology core.",
+        "html": "<p>AtlasCore Engine and BRAIN are complementary: deterministic state transitions are independent of AI recommendations. The private Console is the intended control plane for authorized operators. The engine and BRAIN foundation are CI-tested sandbox code; the Console is a demonstration.</p>"
+      },
+      {
+        "id": "wallet",
+        "title": "AtlasWallet — owner-controlled assets.",
+        "html": "<p>AtlasWallet is the planned self-hosted wallet service and user-facing product. Liquid is the initial target. The existing watch-only metadata foundation does not create or sign transactions. The target architecture separates public wallet references, sensitive viewing data and signing keys. Client seeds remain under client control.</p>"
+      },
+      {
+        "id": "ramps",
+        "title": "DePix.Center — specialized ramp integration.",
+        "html": "<p>The proposed service connects PIX and DePix through eligible contracted partners. Delivery to a compatible customer-controlled Liquid wallet, including external wallets, is a target flow. No provider approval, payment availability or settlement terms are asserted here.</p>"
+      },
+      {
+        "id": "applications",
+        "title": "Independent client applications.",
+        "html": "<p>PagarPix.org and DePix.Center are selected pilot concepts. PiXBrasil.org, XPAY.Expert and other applications can integrate through explicit service contracts; they retain their own product responsibilities. No shared customer database or automatic merchant entitlement is implied.</p>"
+      },
+      {
+        "id": "future",
+        "title": "Future domains.",
+        "html": "<p>Agent-assisted commerce, international interoperability and asset tokenization are research and roadmap areas. Custody, investment services and regulated financial activity require distinct authorization and governance. No return, financial availability or license is promised.</p>"
+      }
+    ]
+  },
+  "partners": {
+    "title": "Partners & diligence",
+    "description": "Institutional integration scope, engineering evidence, onboarding and review.",
+    "heading": "Connect technology.<br><span>Review the evidence.</span>",
+    "lead": "An institutional entry point for prospective payment providers, digital asset infrastructure partners, integrators and reviewers.",
+    "sections": [
+      {
+        "id": "scope",
+        "title": "Scope of collaboration.",
+        "html": "<p>We seek to evaluate compatible payment rails, digital asset networks, wallet technology, settlement and reconciliation interfaces. A prospective relationship is not an existing partnership, authorization or endorsement. Each integration requires a written scope and verification of permitted client segments, jurisdictions and fund flows.</p>"
+      },
+      {
+        "id": "review",
+        "title": "Due diligence materials.",
+        "html": "<ul><li><a href=\"https://github.com/AtlasGlobal-Tech/.GitHub\">Institutional manifesto and public governance</a></li><li><a href=\"https://github.com/AtlasGlobal-Tech/atlascore-docs\">Architecture Bible and evidence register</a></li><li><a href=\"/architecture\">System boundaries and maturity</a></li><li><a href=\"/security\">Security and audit controls</a></li><li><a href=\"/ecosystem\">Product and service responsibilities</a></li></ul><p>Corporate identity documents, beneficial ownership, operating policies, partner contracts and sensitive evidence are exchanged only through an agreed private channel. Do not post them in public repositories.</p>"
+      },
+      {
+        "id": "flow",
+        "title": "Integration and release process.",
+        "html": "<ol><li>Confirm legal entities, intended products, customer eligibility and jurisdictions.</li><li>Review the actual fund flow, wallet control, provider terms, KYC/KYB and AML responsibilities, privacy and data retention.</li><li>Agree API contract, sandbox credentials, signed event validation, idempotency and reconciliation.</li><li>Validate operational controls, recovery, support and incident handling.</li><li>Obtain explicit written release approval and documented limits before real operations.</li></ol>"
+      },
+      {
+        "id": "boundaries",
+        "title": "What is not claimed.",
+        "html": "<p>No live financial processing, custody, regulated status, completed partner onboarding or external audit certification is implied by this website. Engineering tests are not regulatory approvals. This website collects no KYB files or wallet credentials.</p><div class=\"callout\">Institutional contact and secure submission channels will be supplied directly once verified. Never send private keys, credentials or customer records through public issues.</div>"
       }
     ]
   }

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile,stat} from 'node:fs/promises';
-const routes=['/','/architecture','/security','/company','/privacy','/terms'];
+const routes=['/','/architecture','/security','/company','/ecosystem','/partners','/privacy','/terms'];
 const fileFor=path=>new URL('../dist'+(path==='/'?'/index.html':path.includes('.')?path:path+'/index.html'),import.meta.url);
 test('institutional routes have unique metadata, one main heading and working internal references',async()=>{
  const titles=new Set();
@@ -12,7 +12,7 @@ test('institutional routes have unique metadata, one main heading and working in
   const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,new Set(ids).size,'duplicate id: '+route);
   for(const [,target]of html.matchAll(/(?:href|src)="([^"]+)"/g)){
    if(target.startsWith('#'))assert.ok(ids.includes(target.slice(1)),route+': missing '+target);
-   else if(target.startsWith('/'))assert.ok((await stat(fileFor(target))).isFile(),route+': broken '+target);
+   else if(target.startsWith('/')){const [path,fragment]=target.split('#');assert.ok((await stat(fileFor(path))).isFile(),route+': broken '+target);if(fragment){const dest=await readFile(fileFor(path),'utf8');assert.ok(dest.includes(`id="${fragment}"`),route+': missing '+target);}}
    assert.ok(!target.startsWith('javascript:'));
   }
  }
@@ -29,3 +29,5 @@ test('self-contained site matches its no-tracking asset boundary',async()=>{
  const js=await readFile(fileFor('/src/main.js'),'utf8');assert.equal(/\bfetch\s*\(|XMLHttpRequest|localStorage|document\.cookie/.test(js),false);
  const robots=await readFile(fileFor('/robots.txt'),'utf8');assert.ok(robots.includes('https://atlascore.digital/sitemap.xml'));
 });
+
+test('partner and portfolio pages disclose boundaries',async()=>{const partners=await readFile(fileFor('/partners'),'utf8'),ecosystem=await readFile(fileFor('/ecosystem'),'utf8');assert.ok(partners.includes('No live financial processing'));assert.ok(partners.includes('written release approval'));assert.ok(ecosystem.includes('Client seeds remain under client control'));assert.ok(ecosystem.includes('No provider approval'));});
