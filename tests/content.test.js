@@ -12,7 +12,7 @@ test('institutional routes have unique metadata, one main heading and working in
   const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,new Set(ids).size,'duplicate id: '+route);
   for(const [,target]of html.matchAll(/(?:href|src)="([^"]+)"/g)){
    if(target.startsWith('#'))assert.ok(ids.includes(target.slice(1)),route+': missing '+target);
-   else if(target.startsWith('/'))assert.ok((await stat(fileFor(target))).isFile(),route+': broken '+target);
+   else if(target.startsWith('/')){const [path,fragment]=target.split('#');assert.ok((await stat(fileFor(path))).isFile(),route+': broken '+target);if(fragment){const dest=await readFile(fileFor(path),'utf8');assert.ok(dest.includes(`id="${fragment}"`),route+': missing '+target);}}
    assert.ok(!target.startsWith('javascript:'));
   }
  }
