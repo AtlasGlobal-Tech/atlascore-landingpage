@@ -1,3 +1,7 @@
+# Institutional partner-readiness revision — 2026-12-16
+
+Portfolio and partner diligence pages added, with public architecture and governance links, precise AC-001 identity/dedup boundaries and clear separation of current sandbox engineering from intended wallet/ramp integrations. No claims of partner approval, regulated status, operational custody or live processing. Corporate records and verified contact channel remain required for private KYB. CI and browser/domain acceptance are separate gates.
+
 # Status — 2026-12-14
 
 Implemented: AtlasCore institutional BRAIN presentation for the owner-confirmed AtlasCore.Digital domain; charcoal/emerald identity; original local SVG mark; cursor-reactive ASCII data globe; pausable module marquee; local policy examples; responsive navigation and FAQs. Six routes, custom 404, canonical/Open Graph metadata, sitemap, robots and static Vercel output. No forms, tracking, operational API connections or private material.
