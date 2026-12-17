@@ -11,3 +11,7 @@ Corporate identity follows the supplied brief. Claims separate the implemented f
 Validation: [CI on implementation commit 972010e](https://github.com/AtlasGlobal-Tech/atlascore-landingpage/actions/runs/49361558156) passed npm test and npm run build. Four tests cover every page's metadata, heading/reference integrity, capability disclosures, self-contained assets and no-tracking boundary, plus actual extensionless HTTP routes, MIME, security headers, HEAD, 404 and 405 responses. Main browser script and preview server syntax checks also passed.
 
 Desktop/mobile visual acceptance remains pending: loopback browser preview timed out and the selected execution environment subsequently disconnected. No DNS, hosting project or public deployment was changed. The code is preserved in the institutional website PR; Vercel build command is npm run build, output dist.
+
+
+## 2026-12-17 — Core cinematic preview
+Implemented the approved Core vector identity, cinematic artwork, silent intro and value-flow video, original reactive canvas orbits, revised editorial homepage and accessible motion controls. Preserved eight institutional routes, scope disclosures and locally evaluated policy examples. Automated build, route, reference, HTTP and syntax tests pass. No deployment or live capability change authorized. True 3D mesh and actual React Bits integration are separate future steps. Desktop/mobile visual acceptance pending.

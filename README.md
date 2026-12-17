@@ -2,7 +2,7 @@
 
 Brand: **AtlasCore**. Domain: **AtlasCore.Digital** (`https://atlascore.digital`). English institutional presentation based on the supplied BRAIN corporate brief.
 
-Charcoal/emerald identity, original geometric mark, cursor-reactive ASCII Canvas globe, module marquee, keyboard-accessible local policy examples, FAQ and mobile navigation. Self-contained static site; no dependencies, remote fonts, trackers, wallet connection, operational API access or forms.
+Midnight/titanium/blue/teal Core identity, cinematic local media, reactive orbital Canvas, keyboard-accessible local policy examples, FAQ and mobile navigation. Self-contained static site; no dependencies, remote fonts, trackers, wallet connection, operational API access or forms.
 
 ## Develop and verify
 
@@ -19,3 +19,7 @@ Routes: `/`, `/architecture`, `/security`, `/company`, `/ecosystem`, `/partners`
 Vercel: build `npm run build`, output `dist`, no backend secrets or database. DNS and hosting deployment are separate actions.
 
 BRAIN capabilities refer to the implemented development foundation; the payment lifecycle remains sandbox. Chain connectors and real agent execution are planned. Corporate identity and contact channels require verified current records; public pages disclose only the technology project and engineering organization. See [content](docs/CONTENT.md), [deployment](docs/DEPLOYMENT.md) and [status](STATUS.md).
+
+
+### Cinematic identity preview
+The current motion revision adopts the A–Core approved vector identity and supplied cinematic assets. Local Canvas 2D motion and optional silent videos replace the legacy globe in the hero; all pages and sandbox disclosures remain. See docs/CONTENT.md. Preview is intended for visual review before public release.

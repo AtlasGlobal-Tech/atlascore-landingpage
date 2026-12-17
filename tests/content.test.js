@@ -31,3 +31,16 @@ test('self-contained site matches its no-tracking asset boundary',async()=>{
 });
 
 test('partner and portfolio pages disclose boundaries',async()=>{const partners=await readFile(fileFor('/partners'),'utf8'),ecosystem=await readFile(fileFor('/ecosystem'),'utf8');assert.ok(partners.includes('No live financial processing'));assert.ok(partners.includes('written release approval'));assert.ok(ecosystem.includes('Client seeds remain under client control'));assert.ok(ecosystem.includes('No provider approval'));});
+
+
+test('cinematic media is local, optional and uses approved identity',async()=>{
+ const h=await readFile(fileFor('/'),'utf8');
+ assert.ok(h.includes('/src/assets/atlascore-horizontal-dark.svg'));
+ assert.ok(h.includes('id="motion-toggle"'));
+ assert.ok(h.includes('id="replay-intro"'));
+ assert.ok(h.includes('id="flow-toggle"'));
+ assert.equal((h.match(/<video[^>]*muted playsinline/g)||[]).length,2);
+ assert.equal((h.match(/<video[^>]*autoplay/g)||[]).length,0);
+ const j=await readFile(fileFor('/src/cinematic.js'),'utf8');
+ for(const s of ['prefers-reduced-motion','IntersectionObserver','visibilitychange','portal.pause()','value.pause()'])assert.ok(j.includes(s),s);
+});

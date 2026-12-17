@@ -5,9 +5,10 @@ async function build(){
  const url=new URL(process.env.SITE_ORIGIN||'https://atlascore.digital');
  if(url.protocol!=='https:'||url.pathname!=='/'||url.search||url.hash||url.username||url.password)throw new Error('SITE_ORIGIN must be an HTTPS origin');
  await mkdir('dist/src',{recursive:true});
- function head(title,description,path){return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} — AtlasCore</title><meta name="description" content="${description}"><meta name="theme-color" content="#080d0c"><meta name="referrer" content="no-referrer"><link rel="canonical" href="${url.origin}${path}"><meta property="og:title" content="${title} — AtlasCore"><meta property="og:description" content="${description}"><meta property="og:type" content="website"><meta property="og:url" content="${url.origin}${path}"><link rel="icon" href="/src/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/src/style.css"><script src="/src/main.js" defer></script></head>`;}
+ function head(title,description,path){return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} — AtlasCore</title><meta name="description" content="${description}"><meta name="theme-color" content="#09121F"><meta name="referrer" content="no-referrer"><link rel="canonical" href="${url.origin}${path}"><meta property="og:title" content="${title} — AtlasCore"><meta property="og:description" content="${description}"><meta property="og:type" content="website"><meta property="og:url" content="${url.origin}${path}"><link rel="icon" href="/src/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/src/style.css"><script src="/src/main.js" defer></script></head>`;}
  await writeFile('dist/index.html',home.replace('</head>',`<link rel="canonical" href="${url.origin}/"><meta property="og:url" content="${url.origin}/"></head>`));
- for(const file of ['style.css','main.js','mark.svg'])await cp(`src/${file}`,`dist/src/${file}`);
+ for(const file of ['style.css','main.js','cinematic.js','mark.svg'])await cp(`src/${file}`,`dist/src/${file}`);
+ await cp("src/assets","dist/src/assets",{recursive:true});
  for(const [slug,page]of Object.entries(pages)){
   const nav=page.sections.map(s=>`<a href="#${s.id}">${s.title.replace(/\.$/,'')}</a>`).join('');
   const content=page.sections.map(s=>`<section id="${s.id}"><h2>${s.title}</h2>${s.html}</section>`).join('');
@@ -21,3 +22,4 @@ async function build(){
  console.log('Built 8 institutional pages, 404, local assets and search metadata in dist/');
 }
 await build();
+
