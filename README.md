@@ -2,7 +2,7 @@
 
 Brand: **AtlasCore**. Domain: **AtlasCore.Digital** (`https://atlascore.digital`). English institutional presentation based on the supplied BRAIN corporate brief.
 
-Midnight/titanium/blue/teal Core identity, cinematic local media, reactive orbital Canvas, keyboard-accessible local policy examples, FAQ and mobile navigation. Self-contained static site; no dependencies, remote fonts, trackers, wallet connection, operational API access or forms.
+Midnight/titanium/blue/teal Core identity, cinematic local media, live WebGL2 Core geometry and light field, reactive interactive cards, keyboard-accessible local policy examples, FAQ and mobile navigation. Self-contained static site; no dependencies, remote fonts, trackers, wallet connection, operational API access or forms.
 
 ## Develop and verify
 
@@ -22,4 +22,5 @@ BRAIN capabilities refer to the implemented development foundation; the payment 
 
 
 ### Cinematic identity preview
-The current motion revision adopts the A–Core approved vector identity and supplied cinematic assets. Local Canvas 2D motion and optional silent videos replace the legacy globe in the hero; all pages and sandbox disclosures remain. See docs/CONTENT.md. Preview is intended for visual review before public release.
+The current motion revision adopts the A–Core approved vector identity and supplied cinematic assets. Extruded WebGL2 Core geometry, local React Bits light/spotlight effects and optional silent videos replace the legacy globe in the hero; all pages and sandbox disclosures remain. See docs/CONTENT.md. Production release is website-only; no operational financial access.
+

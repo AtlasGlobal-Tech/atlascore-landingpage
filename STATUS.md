@@ -19,3 +19,9 @@ Implemented the approved Core vector identity, cinematic artwork, silent intro a
 
 ## 2026-12-17 — Reactive visual experience, v0.4 preview
 Integrated free React Bits LightRays shader and SpotlightCard gradient, with custom native DOM lifecycle, seven interactive cards, conceptual technical visuals, local license, responsive presentation, and motion/visibility controls. Preserved the approved visual identity, videos, site navigation and capability boundaries. Automated build and content/HTTP checks passed; browser/GPU visual acceptance remains pending. No production release or operational changes.
+
+
+## 2026-12-17 — Living Core 0.5 production candidate
+Owner authorized release to main. Added true extruded WebGL2 Core geometry derived from the five canonical SVG outlines, metal shader, assembly, pointer response and orbital paths, with static artwork fallback and visibility/motion handling. Automated build, route, safety-boundary, geometry and HTTP checks run locally. Production release is website-only; no financial system, custody or operational capabilities changed. Browser GPU acceptance and domain verification separate.
+
+Verification evidence: 10/10 Node tests passed. Independent surfaceless Mesa OpenGL ES 3 software rendering compiled and linked the Core material, orbit and React Bits LightRays shaders; rendered the extruded five-piece mesh successfully without GL errors. This is a shader/geometry smoke test, not a full desktop/mobile browser acceptance test.
