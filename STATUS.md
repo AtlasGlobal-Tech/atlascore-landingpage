@@ -15,3 +15,7 @@ Desktop/mobile visual acceptance remains pending: loopback browser preview timed
 
 ## 2026-12-17 — Core cinematic preview
 Implemented the approved Core vector identity, cinematic artwork, silent intro and value-flow video, original reactive canvas orbits, revised editorial homepage and accessible motion controls. Preserved eight institutional routes, scope disclosures and locally evaluated policy examples. Automated build, route, reference, HTTP and syntax tests pass. No deployment or live capability change authorized. True 3D mesh and actual React Bits integration are separate future steps. Desktop/mobile visual acceptance pending.
+
+
+## 2026-12-17 — Reactive visual experience, v0.4 preview
+Integrated free React Bits LightRays shader and SpotlightCard gradient, with custom native DOM lifecycle, seven interactive cards, conceptual technical visuals, local license, responsive presentation, and motion/visibility controls. Preserved the approved visual identity, videos, site navigation and capability boundaries. Automated build and content/HTTP checks passed; browser/GPU visual acceptance remains pending. No production release or operational changes.

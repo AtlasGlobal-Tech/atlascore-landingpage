@@ -44,3 +44,18 @@ test('cinematic media is local, optional and uses approved identity',async()=>{
  const j=await readFile(fileFor('/src/cinematic.js'),'utf8');
  for(const s of ['prefers-reduced-motion','IntersectionObserver','visibilitychange','portal.pause()','value.pause()'])assert.ok(j.includes(s),s);
 });
+
+
+test('free React Bits visual effects remain first-party and preserve scope/navigation',async()=>{
+ const home=await readFile(fileFor('/'),'utf8');
+ assert.ok(home.includes('id="core-light-rays"'));
+ assert.ok(home.includes('type="module" src="/src/react-bits-motion.js"'));
+ assert.equal((home.match(/class="(?:eco-card )?interactive-card(?: [^"]*)?"/g)||[]).length,7);
+ assert.equal((home.match(/class="card-link"/g)||[]).length,7);
+ const motion=await readFile(fileFor('/src/react-bits-motion.js'),'utf8');
+ for(const s of ['getContext(\'webgl2\'','IntersectionObserver','ResizeObserver','prefers-reduced-motion','webglcontextlost','document.hidden','falloff','aria-pressed'])assert.ok(motion.includes(s),s);
+ const notice=await readFile(fileFor('/src/react-bits-LICENSE.txt'),'utf8');
+ assert.ok(notice.includes('David Haz'));assert.ok(notice.includes('Commons Clause'));
+ const css=await readFile(fileFor('/src/experience.css'),'utf8');
+ for(const s of ['.rb-card-light','.rb-card-edge','prefers-reduced-motion','animation-play-state:paused','@media(max-width:520px)'])assert.ok(css.includes(s),s);
+});
