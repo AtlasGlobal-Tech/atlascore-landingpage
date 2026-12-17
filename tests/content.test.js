@@ -59,3 +59,16 @@ test('free React Bits visual effects remain first-party and preserve scope/navig
  const css=await readFile(fileFor('/src/experience.css'),'utf8');
  for(const s of ['.rb-card-light','.rb-card-edge','prefers-reduced-motion','animation-play-state:paused','@media(max-width:520px)'])assert.ok(css.includes(s),s);
 });
+
+
+test('V0.6 living visual layers and portfolio navigation use local assets and explicit scope',async()=>{
+ const home=await readFile(fileFor('/'),'utf8');
+ for(const id of ['living-field','network-map','network-canvas','network-threads','network-detail'])assert.ok(home.includes('id="'+id+'"'));
+ assert.equal((home.match(/class="network-node"/g)||[]).length,6);
+ assert.ok(home.includes('Conceptual relationships, not a real-time service status.'));
+ const scene=await readFile(fileFor('/src/living-scene.js'),'utf8');
+ for(const s of ["getContext('2d')",'aria-pressed','IntersectionObserver','visibilitychange','prefers-reduced-motion','https://depix.center','https://atlaswallet.org'])assert.ok(scene.includes(s),s);
+ const threads=await readFile(fileFor('/src/threads-motion.js'),'utf8');
+ for(const s of ["getContext('webgl2'",'drawArraysInstanced','webglcontextlost','IntersectionObserver','document.hidden','aria-pressed'])assert.ok(threads.includes(s),s);
+ const shader=await readFile(fileFor('/src/threads-shaders.js'),'utf8');assert.ok(shader.includes('David Haz'));assert.ok(shader.includes('Perlin2D'));
+});
