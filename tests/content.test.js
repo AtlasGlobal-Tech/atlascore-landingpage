@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile,stat} from 'node:fs/promises';
-const routes=['/','/architecture','/security','/company','/ecosystem','/partners','/privacy','/terms'];
+const routes=['/','/architecture','/security','/company','/ecosystem','/partners','/privacy','/terms','/team'];
 const fileFor=path=>new URL('../dist'+(path==='/'?'/index.html':path.includes('.')?path:path+'/index.html'),import.meta.url);
 test('institutional routes have unique metadata, one main heading and working internal references',async()=>{
  const titles=new Set();
@@ -71,4 +71,18 @@ test('V0.6 living visual layers and portfolio navigation use local assets and ex
  const threads=await readFile(fileFor('/src/threads-motion.js'),'utf8');
  for(const s of ["getContext('webgl2'",'drawArraysInstanced','webglcontextlost','IntersectionObserver','document.hidden','aria-pressed'])assert.ok(threads.includes(s),s);
  const shader=await readFile(fileFor('/src/threads-shaders.js'),'utf8');assert.ok(shader.includes('David Haz'));assert.ok(shader.includes('Perlin2D'));
+});
+
+test('Team presents three virtual identities with locally bundled optional 3D badges',async()=>{
+ const home=await readFile(fileFor('/'),'utf8'),team=await readFile(fileFor('/team'),'utf8'),script=await readFile(fileFor('/src/team.js'),'utf8');
+ assert.ok(home.includes('href="/team"'));
+ for(const [key,name] of [['diana','Diana Alves'],['adrian','Adrian Costa'],['elisa','Elisa Moreira']]){
+  assert.ok(team.includes(name));
+  for(const side of ['front','back'])assert.ok((await stat(fileFor('/src/assets/team/'+key+'-'+side+'.webp'))).size>1000);
+ }
+ assert.ok(team.includes('fictional AI-generated characters'));
+ assert.equal((team.match(/class="team-activate"/g)||[]).length,3);
+ assert.equal((team.match(/class="team-reverse"/g)||[]).length,3);
+ for(const s of ['prefers-reduced-motion','visibilitychange','dispose?.()','import(\'/src/team-runtime/team-lanyard.js\')'])assert.ok(script.includes(s),s);
+ assert.ok((await stat(fileFor('/src/team-runtime/team-lanyard.js'))).size>10000);
 });

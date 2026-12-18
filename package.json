@@ -1,17 +1,22 @@
 {
   "name": "@atlasglobal-tech/atlascore-landingpage",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "private": true,
   "type": "module",
   "engines": {
     "node": ">=24"
   },
   "scripts": {
-    "test": "npm run build && node --check src/main.js && node --check src/cinematic.js && node --check src/react-bits-motion.js && node --check src/core-3d.js && node --check src/core-geometry.js && node --check src/living-scene.js && node --check src/threads-motion.js && node --check src/threads-shaders.js && node --check scripts/serve.js && node --test tests/*.test.js",
+    "test": "npm run build && node --check src/main.js && node --check src/cinematic.js && node --check src/react-bits-motion.js && node --check src/core-3d.js && node --check src/core-geometry.js && node --check src/living-scene.js && node --check src/threads-motion.js && node --check src/threads-shaders.js && node --check src/team.js && node --check scripts/serve.js && node --test tests/*.test.js",
     "build": "node scripts/build.js",
     "dev": "npm run build && node scripts/serve.js"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "vite": "8.4.4"
   }
 }
-
-
-
