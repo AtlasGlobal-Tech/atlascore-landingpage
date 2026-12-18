@@ -2,19 +2,20 @@
 
 Brand: **AtlasCore**. Domain: **AtlasCore.Digital** (`https://atlascore.digital`). English institutional presentation based on the supplied BRAIN corporate brief.
 
-Midnight/titanium/blue/teal Core identity, cinematic local media, live WebGL2 Core geometry and light field, reactive interactive cards, keyboard-accessible local policy examples, FAQ and mobile navigation. Self-contained static site; no dependencies, remote fonts, trackers, wallet connection, operational API access or forms.
+Midnight/titanium/blue/teal Core identity, cinematic local media, live WebGL2 Core geometry and light field, reactive interactive cards, keyboard-accessible local policy examples, FAQ and mobile navigation. Self-contained static site; locally bundled Team visualization, no remote dependencies, remote fonts, trackers, wallet connection, operational API access or forms.
 
 ## Develop and verify
 
 ```sh
+npm ci
 npm test
 npm run build
 npm run dev
 ```
 
-Node 24+. `npm test` builds all pages and verifies local routes, references, metadata, capability scope and real HTTP delivery. `npm run dev` serves `dist` on loopback port 5174. `index.html` contains the homepage and shared shell; `src/pages.js` contains subpage content. The build emits eight pages, custom 404, local assets, robots and sitemap. `SITE_ORIGIN` optionally overrides the HTTPS canonical origin.
+Node 24+. `npm test` builds all pages and verifies local routes, references, metadata, capability scope and real HTTP delivery. `npm run dev` serves `dist` on loopback port 5174. `index.html` contains the homepage and shared shell; `src/pages.js` contains subpage content. The build emits nine pages, custom 404, local assets, robots and sitemap. `SITE_ORIGIN` optionally overrides the HTTPS canonical origin.
 
-Routes: `/`, `/architecture`, `/security`, `/company`, `/ecosystem`, `/partners`, `/privacy`, `/terms`.
+Routes: `/`, `/architecture`, `/security`, `/company`, `/ecosystem`, `/partners`, `/privacy`, `/terms`, `/team`.
 
 Vercel: build `npm run build`, output `dist`, no backend secrets or database. DNS and hosting deployment are separate actions.
 
@@ -27,3 +28,6 @@ The current motion revision adopts the A–Core approved vector identity and sup
 
 ### V0.6 — Living network
 The hero adds a perspective Canvas 2D star/fiber field, including a replayable depth sequence that remains animated without WebGL. A six-node conceptual portfolio explorer includes independently scoped AtlasWallet and DePiX.Center links. React Bits Threads source shaders are installed locally alongside existing LightRays and SpotlightCard adaptations, with the upstream license preserved. No new runtime dependency or external tracking.
+
+### V0.6.1 — Virtual Team
+Dedicated /team route with Diana Alves, Adrian Costa and Elisa Moreira. Static portraits and reverse sides are available without WebGL. User-activated local 3D lanyards use the supplied component and locally bundled React/Three.js. One active WebGL badge at a time; no trackers, financial access or live-agent claims.
