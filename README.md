@@ -27,3 +27,6 @@ The current motion revision adopts the A–Core approved vector identity and sup
 
 ### V0.6 — Living network
 The hero adds a perspective Canvas 2D star/fiber field, including a replayable depth sequence that remains animated without WebGL. A six-node conceptual portfolio explorer includes independently scoped AtlasWallet and DePiX.Center links. React Bits Threads source shaders are installed locally alongside existing LightRays and SpotlightCard adaptations, with the upstream license preserved. No new runtime dependency or external tracking.
+
+## Canonical AtlasCore documentation
+[AtlasCore Architecture Bible](https://github.com/AtlasGlobal-Tech/atlascore-docs) is the official cross-project source of truth. Read [Phase II](https://github.com/AtlasGlobal-Tech/atlascore-docs/blob/main/PHASE-II.md) and its roadmap before changes. Local executable contracts, tests and release evidence remain authoritative for the actual deployed revision; report discrepancies rather than assuming planned capabilities are live. Keep sensitive implementation details private.
