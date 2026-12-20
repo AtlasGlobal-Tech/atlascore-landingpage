@@ -215,4 +215,28 @@ export const pages={
       }
     ]
   }
+,
+  "radar": {
+  "title": "Radar",
+  "description": "AtlasCore Radar discovery: financial, technological and digital infrastructure intelligence.",
+  "heading": "Intelligence across<br><span>the digital economy.</span>",
+  "lead": "Explore the AtlasCore Radar initiative: public-source research, financial infrastructure intelligence and editorial analysis. The AtlasCore feed is in development.",
+  "sections": [
+    {
+      "id": "focus",
+      "title": "Signals worth following.",
+      "html": "<div class=\"callout\">Discovery preview. The sources below are independent services; an AtlasCore live feed has not been connected.</div><ul><li><strong>Payments &amp; regulation:</strong> payment rails, official announcements and regulatory developments.</li><li><strong>Digital assets:</strong> blockchain infrastructure and stablecoins.</li><li><strong>Technology:</strong> AI, digital infrastructure and cybersecurity.</li><li><strong>Economy:</strong> macroeconomic and market developments.</li></ul>"
+    },
+    {
+      "id": "explore",
+      "title": "Explore available intelligence tools.",
+      "html": "<p>Open the independent tools in their own sites to evaluate coverage, data freshness and usability.</p><div class=\"interactive-grid pillars\"><article class=\"interactive-card\"><div class=\"card-copy\"><h3>World Monitor</h3><p>Global intelligence and its finance and technology editions.</p><a class=\"card-link\" href=\"https://worldmonitor.app/\">Global dashboard ↗</a><br><a class=\"card-link\" href=\"https://finance.worldmonitor.app/\">Finance ↗</a><br><a class=\"card-link\" href=\"https://tech.worldmonitor.app/\">Technology ↗</a></div></article><article class=\"interactive-card teal-card\"><div class=\"card-copy\"><h3>AtlasHub Radar</h3><p>Existing technology and community research project. Service availability may vary.</p><a class=\"card-link\" href=\"https://radar.atlashub.si/\">Open AtlasHub Radar ↗</a><br><a class=\"card-link\" href=\"https://github.com/AtlasHub-Si/Atlas-Radar\">Project repository ↗</a></div></article><article class=\"interactive-card warm-card\"><div class=\"card-copy\"><h3>Research tools</h3><p>Candidate sources and research connectors, evaluated independently.</p><a class=\"card-link\" href=\"https://github.com/AtlasGlobal-Tech/Agent-Reach\">Agent Reach ↗</a><br><a class=\"card-link\" href=\"https://www.gdeltproject.org/\">GDELT ↗</a><br><a class=\"card-link\" href=\"https://github.com/assafelovic/gpt-researcher\">GPT Researcher ↗</a></div></article></div>"
+    },
+    {
+      "id": "insights",
+      "title": "AtlasCore Insights.",
+      "html": "<p>Planned editorial formats include daily briefings, research and explainers. Published analyses will identify original sources, timestamps and review status. The Radar is informational; observations do not authorize financial operations.</p><a class=\"button outline\" href=\"/team\">Meet the editorial team ↗</a>"
+    }
+  ]
+}
 };
