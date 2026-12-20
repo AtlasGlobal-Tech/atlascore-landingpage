@@ -1,17 +1,23 @@
 {
   "name": "@atlasglobal-tech/atlascore-landingpage",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "private": true,
   "type": "module",
   "engines": {
     "node": ">=24"
   },
   "scripts": {
-    "test": "npm run build && node --check src/motion/hero.js && node --check src/motion/core-particles.js && node --check src/main.js && node --check src/react-bits-motion.js && node --check src/core-geometry.js && node --check src/living-scene.js && node --check src/threads-motion.js && node --check src/threads-shaders.js && node --check scripts/serve.js && node --test tests/*.test.js",
+    "test": "npm run build && node --check src/motion/hero.js && node --check src/motion/core-particles.js && node --check src/main.js && node --check src/react-bits-motion.js && node --check src/core-geometry.js && node --check src/living-scene.js && node --check src/threads-motion.js && node --check src/threads-shaders.js && node --check src/team.js && node --check scripts/serve.js && node --test tests/*.test.js",
     "build": "node scripts/build.js",
     "dev": "npm run build && node scripts/serve.js"
   },
   "dependencies": {
-    "threejs-components": "0.0.30"
+    "threejs-components": "0.0.30",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "vite": "8.4.4"
   }
 }

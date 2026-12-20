@@ -9,7 +9,7 @@ test('preview serves extensionless pages and assets with safe HTTP behavior', {t
    child.stdout.on('data',chunk=>{out+=chunk;const m=out.match(/http:\/\/127\.0\.0\.1:\d+/);if(m){clearTimeout(timer);resolve(m[0]);}});
    child.once('exit',code=>{clearTimeout(timer);reject(new Error('Preview exited: '+code));});
   });
-  for(const route of ['/','/architecture','/security','/company','/ecosystem','/partners','/privacy','/terms']){
+  for(const route of ['/','/architecture','/security','/company','/ecosystem','/partners','/privacy','/terms','/team']){
    const response=await fetch(base+route);assert.equal(response.status,200,route);assert.ok((await response.text()).match(/<h1[ >]/));
    assert.equal(response.headers.get('x-content-type-options'),'nosniff');assert.ok(response.headers.get('content-security-policy').includes("script-src 'self'"));
   }

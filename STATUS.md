@@ -29,6 +29,9 @@ Verification evidence: 10/10 Node tests passed. Independent surfaceless Mesa Ope
 ## 2026-12-17 — Living Network 0.6
 Owner requested final cinematic presentation and direct production release. Added a continuously moving perspective particle/fiber field independent of WebGL, preserved the approved Core mesh, added React Bits Threads shader integration and a selectable six-project conceptual network with owner-specified AtlasWallet and DePiX.Center domain links. Motion is paused when out of view or hidden; reduced motion and explicit pause are supported. The network is illustrative, not integrated telemetry. No live payment, wallet, provider, API or operational change. Node build and tests plus shader compile/link verified; browser acceptance depends on the deployment and available GPU.
 
+## 2026-12-18 — Virtual Team / 0.6.1
+Added an institutional Team page and homepage/navigation entry for Diana Alves, Adrian Costa and Elisa Moreira. Each has an approved-reference portrait, AtlasCore-branded front/reverse WebP badge and opt-in draggable 3D lanyard. One live renderer at a time; static accessible badge controls, local dependencies, reduced-motion and visibility handling. Explicit virtual identity disclosure; no operational authority, contact activation, or financial capabilities added. Build and local HTTP/content checks plus Chromium desktop/mobile interaction acceptance; production publication is a separate gate.
+
 ## Living Core 0.7 — design review candidate
 
 Prepared as an independent design change on top of the public institutional
@@ -36,6 +39,6 @@ site. The supplied titanium lockup is used on every route, with the titanium
 emblem and original Atlas-SI Tubes in the hero. A tap or click drives a 3.12s
 dispersion/reintegration from its origin; keyboard input starts at the centre.
 Reduced motion and explicit pause retain a static composition. Cards, ecosystem,
-editorial sections and subpages retain their institutional scope. No deployment
-or operational changes are part of this revision. The virtual-team work in PR #5
-is separate and shares several files; reconcile before merging both.
+editorial sections and subpages retain their institutional scope. Combined release: living hero from PR #6 and the three virtual ambassadors
+from PR #5. The publication is institutional only: no DNS, provider, wallet,
+payment or operational changes.
