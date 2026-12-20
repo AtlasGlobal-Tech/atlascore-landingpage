@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -30,8 +31,7 @@ test('all concave front faces triangulate with conserved area; extruded normals 
   assert.ok(m.vertices.some((x,i)=>i%7===2&&x<-.13));
  }
 });
-test('3D renderer ships with local fallback and pause controls',async()=>{
- const home=await readFile(new URL('../dist/index.html',import.meta.url),'utf8'),js=await readFile(new URL('../dist/src/core-3d.js',import.meta.url),'utf8');
- assert.ok(home.includes('id="core-live-3d"'));assert.ok(home.includes('src="/src/core-3d.js"'));assert.ok(home.includes('atlascore-cinematic-hero.webp'));
- for(const name of ['webgl2','DEPTH_TEST','drawArrays','IntersectionObserver','webglcontextlost','prefers-reduced-motion','has-live-core','document.hidden','aria-pressed'])assert.ok(js.includes(name),name);
+test('published hero asset is byte-for-byte the reviewed Atlas Tubes renderer',async()=>{
+ const module=await readFile(new URL('../dist/src/motion/tubes1.min.js',import.meta.url));
+ assert.equal(createHash('sha256').update(module).digest('hex'),'ff5885f4ef6b05855407f008f96c58d121cef683bba23051cf7bc153299ca241');
 });

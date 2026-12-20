@@ -1,13 +1,19 @@
-import {cp,mkdir,readFile,writeFile} from 'node:fs/promises';
+import {cp,mkdir,readFile,rm,writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
 import {pages} from '../src/pages.js';
 async function build(){
  const home=await readFile('index.html','utf8'),header=home.slice(home.indexOf('<body>')+6,home.indexOf('<main')),footer=home.slice(home.indexOf('<footer'));
  const url=new URL(process.env.SITE_ORIGIN||'https://atlascore.digital');
  if(url.protocol!=='https:'||url.pathname!=='/'||url.search||url.hash||url.username||url.password)throw new Error('SITE_ORIGIN must be an HTTPS origin');
+ await rm('dist',{recursive:true,force:true});
  await mkdir('dist/src',{recursive:true});
- function head(title,description,path){return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} — AtlasCore</title><meta name="description" content="${description}"><meta name="theme-color" content="#09121F"><meta name="referrer" content="no-referrer"><link rel="canonical" href="${url.origin}${path}"><meta property="og:title" content="${title} — AtlasCore"><meta property="og:description" content="${description}"><meta property="og:type" content="website"><meta property="og:url" content="${url.origin}${path}"><link rel="icon" href="/src/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/src/style.css"><script src="/src/main.js" defer></script></head>`;}
+ function head(title,description,path){return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} — AtlasCore</title><meta name="description" content="${description}"><meta name="theme-color" content="#09121F"><meta name="referrer" content="no-referrer"><link rel="canonical" href="${url.origin}${path}"><meta property="og:title" content="${title} — AtlasCore"><meta property="og:description" content="${description}"><meta property="og:type" content="website"><meta property="og:url" content="${url.origin}${path}"><link rel="icon" href="/src/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/src/style.css"><link rel="stylesheet" href="/src/identity.css"><script src="/src/main.js" defer></script></head>`;}
  await writeFile('dist/index.html',home.replace('</head>',`<link rel="canonical" href="${url.origin}/"><meta property="og:url" content="${url.origin}/"></head>`));
- for(const file of ['style.css','main.js','cinematic.js','mark.svg','experience.css','react-bits-motion.js','react-bits-LICENSE.txt','core-3d.css','core-3d.js','core-geometry.js','living-experience.css','living-scene.js','threads-motion.js','threads-shaders.js'])await cp(`src/${file}`,`dist/src/${file}`);
+ for(const file of ['style.css','main.js','mark.svg','experience.css','react-bits-motion.js','react-bits-LICENSE.txt','living-experience.css','living-scene.js','threads-motion.js','threads-shaders.js','identity.css'])await cp(`src/${file}`,`dist/src/${file}`);
+ await cp("src/motion","dist/src/motion",{recursive:true});
+ const originalTubes=await readFile(new URL('../node_modules/threejs-components/build/cursors/tubes1.min.js',import.meta.url));
+ if(createHash('sha256').update(originalTubes).digest('hex')!=='ff5885f4ef6b05855407f008f96c58d121cef683bba23051cf7bc153299ca241')throw new Error('The locked Tubes asset differs from the verified Atlas source');
+ await writeFile('dist/src/motion/tubes1.min.js',originalTubes);
  await cp("src/assets","dist/src/assets",{recursive:true});
  for(const [slug,page]of Object.entries(pages)){
   const nav=page.sections.map(s=>`<a href="#${s.id}">${s.title.replace(/\.$/,'')}</a>`).join('');

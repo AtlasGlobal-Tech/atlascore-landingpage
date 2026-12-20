@@ -28,3 +28,14 @@ Verification evidence: 10/10 Node tests passed. Independent surfaceless Mesa Ope
 
 ## 2026-12-17 — Living Network 0.6
 Owner requested final cinematic presentation and direct production release. Added a continuously moving perspective particle/fiber field independent of WebGL, preserved the approved Core mesh, added React Bits Threads shader integration and a selectable six-project conceptual network with owner-specified AtlasWallet and DePiX.Center domain links. Motion is paused when out of view or hidden; reduced motion and explicit pause are supported. The network is illustrative, not integrated telemetry. No live payment, wallet, provider, API or operational change. Node build and tests plus shader compile/link verified; browser acceptance depends on the deployment and available GPU.
+
+## Living Core 0.7 — design review candidate
+
+Prepared as an independent design change on top of the public institutional
+site. The supplied titanium lockup is used on every route, with the titanium
+emblem and original Atlas-SI Tubes in the hero. A tap or click drives a 3.12s
+dispersion/reintegration from its origin; keyboard input starts at the centre.
+Reduced motion and explicit pause retain a static composition. Cards, ecosystem,
+editorial sections and subpages retain their institutional scope. No deployment
+or operational changes are part of this revision. The virtual-team work in PR #5
+is separate and shares several files; reconcile before merging both.

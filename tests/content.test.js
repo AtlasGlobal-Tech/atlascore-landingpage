@@ -33,22 +33,23 @@ test('self-contained site matches its no-tracking asset boundary',async()=>{
 test('partner and portfolio pages disclose boundaries',async()=>{const partners=await readFile(fileFor('/partners'),'utf8'),ecosystem=await readFile(fileFor('/ecosystem'),'utf8');assert.ok(partners.includes('No live financial processing'));assert.ok(partners.includes('written release approval'));assert.ok(ecosystem.includes('Client seeds remain under client control'));assert.ok(ecosystem.includes('No provider approval'));});
 
 
-test('cinematic media is local, optional and uses approved identity',async()=>{
+test('original tubes and titanium identity share the hero with accessible motion controls',async()=>{
  const h=await readFile(fileFor('/'),'utf8');
- assert.ok(h.includes('/src/assets/atlascore-horizontal-dark.svg'));
- assert.ok(h.includes('id="motion-toggle"'));
- assert.ok(h.includes('id="replay-intro"'));
- assert.ok(h.includes('id="flow-toggle"'));
- assert.equal((h.match(/<video[^>]*muted playsinline/g)||[]).length,2);
- assert.equal((h.match(/<video[^>]*autoplay/g)||[]).length,0);
- const j=await readFile(fileFor('/src/cinematic.js'),'utf8');
- for(const s of ['prefers-reduced-motion','IntersectionObserver','visibilitychange','portal.pause()','value.pause()'])assert.ok(j.includes(s),s);
+ for(const id of ['hero-tubes','core-trigger','core-fragments','motion-toggle','flow-toggle'])assert.ok(h.includes('id="'+id+'"'),id);
+ assert.ok(h.includes('/src/assets/atlascore-titanium-lockup.webp'));
+ assert.ok(h.includes('/src/assets/atlascore-titanium-core.webp'));
+ assert.ok(h.includes('aria-describedby="core-hint"'));
+ assert.doesNotMatch(h,/id="(?:portal-video|core-live-3d|living-field|core-light-rays)"/);
+ assert.equal((h.match(/<video[^>]*muted playsinline/g)||[]).length,1);
+ assert.doesNotMatch(h,/<video[^>]*autoplay/);
+ const j=await readFile(fileFor('/src/motion/hero.js'),'utf8');
+ for(const s of ['prefers-reduced-motion','IntersectionObserver','visibilitychange',"import('./tubes1.min.js')",'engine.dispose()','makeCoreParticlePainter','webglcontextlost','3120'])assert.ok(j.includes(s),s);
+ const css=await readFile(fileFor('/src/identity.css'),'utf8');assert.match(css,/atlascore-tubes-still\.webp/);
+ for(const route of routes)assert.match(await readFile(fileFor(route),'utf8'),/atlascore-titanium-lockup\.webp/);
 });
-
 
 test('free React Bits visual effects remain first-party and preserve scope/navigation',async()=>{
  const home=await readFile(fileFor('/'),'utf8');
- assert.ok(home.includes('id="core-light-rays"'));
  assert.ok(home.includes('type="module" src="/src/react-bits-motion.js"'));
  assert.equal((home.match(/class="(?:eco-card )?interactive-card(?: [^"]*)?"/g)||[]).length,7);
  assert.equal((home.match(/class="card-link"/g)||[]).length,7);
@@ -61,9 +62,9 @@ test('free React Bits visual effects remain first-party and preserve scope/navig
 });
 
 
-test('V0.6 living visual layers and portfolio navigation use local assets and explicit scope',async()=>{
+test('Editorial portfolio navigation use local assets and explicit scope',async()=>{
  const home=await readFile(fileFor('/'),'utf8');
- for(const id of ['living-field','network-map','network-canvas','network-threads','network-detail'])assert.ok(home.includes('id="'+id+'"'));
+ for(const id of ['network-map','network-canvas','network-threads','network-detail'])assert.ok(home.includes('id="'+id+'"'));
  assert.equal((home.match(/class="network-node"/g)||[]).length,6);
  assert.ok(home.includes('Conceptual relationships, not a real-time service status.'));
  const scene=await readFile(fileFor('/src/living-scene.js'),'utf8');

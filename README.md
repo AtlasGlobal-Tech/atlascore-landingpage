@@ -30,3 +30,16 @@ The hero adds a perspective Canvas 2D star/fiber field, including a replayable d
 
 ## Canonical AtlasCore documentation
 [AtlasCore Architecture Bible](https://github.com/AtlasGlobal-Tech/atlascore-docs) is the official cross-project source of truth. Read [Phase II](https://github.com/AtlasGlobal-Tech/atlascore-docs/blob/main/PHASE-II.md) and its roadmap before changes. Local executable contracts, tests and release evidence remain authoritative for the actual deployed revision; report discrepancies rather than assuming planned capabilities are live. Keep sensitive implementation details private.
+
+### Living Core 0.7 — review candidate
+
+Run `npm ci --ignore-scripts` before build or test. The original Tubes engine is
+copied from the locked `threejs-components@0.0.30` archive and checked against
+the Atlas-SI reference; the browser requests the bundle from AtlasCore, not an
+external CDN. The titanium emblem responds to touch, click, or keyboard and
+returns to the original mark. A still image is shown with reduced-motion,
+paused motion, before renderer initialization, or if 3D is unavailable.
+The header/footer use the supplied titanium lockup on every route. The earlier
+vector remains in source for reference. The existing React Bits SpotlightCard
+and Threads adaptations remain in the cards and ecosystem map. No provider,
+account, settlement or public capability claims changed.

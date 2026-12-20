@@ -14,7 +14,7 @@ test('preview serves extensionless pages and assets with safe HTTP behavior', {t
    assert.equal(response.headers.get('x-content-type-options'),'nosniff');assert.ok(response.headers.get('content-security-policy').includes("script-src 'self'"));
   }
   assert.ok((await fetch(base+'/src/main.js')).headers.get('content-type').includes('javascript'));
-  assert.ok((await fetch(base+'/src/cinematic.js')).headers.get('content-type').includes('javascript'));
+  assert.ok((await fetch(base+'/src/motion/hero.js')).headers.get('content-type').includes('javascript'));
   assert.equal((await fetch(base+'/src/assets/atlascore-cinematic-hero.webp',{method:'HEAD'})).headers.get('content-type'),'image/webp');
   for(const name of ['data-tunnel.mp4','value-flow.mp4']){const r=await fetch(base+'/src/assets/'+name,{method:'HEAD'});assert.equal(r.status,200);assert.equal(r.headers.get('content-type'),'video/mp4');}
   assert.equal((await fetch(base+'/company',{method:'HEAD'})).status,200);
