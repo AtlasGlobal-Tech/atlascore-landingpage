@@ -31,7 +31,7 @@ async function build(){
  await writeFile('dist/404.html',head('Page not found','The requested institutional page could not be found.','/404')+`<body>${header}<main id="main" class="shell subpage-hero"><p class="eyebrow">PAGE NOT FOUND</p><h1>Back to<br><span>the core.</span></h1><p class="lead">The page you requested is not available.</p><a class="button" href="/">Return to AtlasCore</a></main>${footer}`);
  await writeFile('dist/robots.txt',`User-agent: *\nAllow: /\nSitemap: ${url.origin}/sitemap.xml\n`);
  await writeFile('dist/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['/','/team',...Object.keys(pages).map(x=>'/'+x)].map(path=>`<url><loc>${url.origin}${path}</loc></url>`).join('')}</urlset>`);
- console.log('Built 9 institutional pages, 404, local assets and search metadata in dist/');
+ console.log('Built institutional pages, 404, local assets and search metadata in dist/');
 }
 await build();
 

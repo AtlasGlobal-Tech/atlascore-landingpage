@@ -12,9 +12,9 @@ npm run build
 npm run dev
 ```
 
-Node 24+. `npm test` builds all pages and verifies local routes, references, metadata, capability scope and real HTTP delivery. `npm run dev` serves `dist` on loopback port 5174. `index.html` contains the homepage and shared shell; `src/pages.js` contains subpage content. The build emits nine pages, custom 404, local assets, robots and sitemap. `SITE_ORIGIN` optionally overrides the HTTPS canonical origin.
+Node 24+. `npm test` builds all pages and verifies local routes, references, metadata, capability scope and real HTTP delivery. `npm run dev` serves `dist` on loopback port 5174. `index.html` contains the homepage and shared shell; `src/pages.js` contains subpage content. The build emits ten pages, custom 404, local assets, robots and sitemap. `SITE_ORIGIN` optionally overrides the HTTPS canonical origin.
 
-Routes: `/`, `/architecture`, `/security`, `/company`, `/ecosystem`, `/partners`, `/privacy`, `/terms`, `/team`.
+Routes: `/`, `/architecture`, `/security`, `/company`, `/ecosystem`, `/partners`, `/privacy`, `/terms`, `/team`, `/radar`.
 
 Vercel: build `npm run build`, output `dist`, no backend secrets or database. DNS and hosting deployment are separate actions.
 
@@ -46,3 +46,6 @@ The header/footer use the supplied titanium lockup on every route. The earlier
 vector remains in source for reference. The existing React Bits SpotlightCard
 and Threads adaptations remain in the cards and ecosystem map. No provider,
 account, settlement or public capability claims changed.
+
+### Radar discovery preview
+`/radar` presents the research initiative and links to independent public tools for evaluation. The native AtlasCore Radar feed is not connected; the site has no integration secrets, embedded external dashboards or financial operations. Final Radar identity and application are separate deliverables.

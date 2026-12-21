@@ -42,3 +42,6 @@ Reduced motion and explicit pause retain a static composition. Cards, ecosystem,
 editorial sections and subpages retain their institutional scope. Combined release: living hero from PR #6 and the three virtual ambassadors
 from PR #5. The publication is institutional only: no DNS, provider, wallet,
 payment or operational changes.
+
+## Radar discovery preview — 2026-12-20
+Draft implementation of `/radar` and navigation links, using the existing institutional template and public links to independent research tools. The native feed and approved final visual identity remain pending. No World Monitor installation, live data integration, or production deployment is represented. Build/visual acceptance pending.
